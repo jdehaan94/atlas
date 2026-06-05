@@ -21,6 +21,8 @@ const COUNTRIES_QUERY = `
       capital
       emoji
       continent { code name }
+      currency
+      languages { name }
     }
   }
 `;

@@ -17,9 +17,13 @@ export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
   const countries = await getCountries();
 
+  const regions = Array.from(
+    new Set(countries.map((country) => country.continent.name))
+  ).sort((a, b) => a.localeCompare(b));
+
   return (
     <main className={styles.main}>
-      <Controls params={params} />
+      <Controls params={params} regions={regions} />
       <section aria-label="Country results">
         <ul className={styles.cardsContainer}>
           {applyCountryFilters({ countries, params }).map((country) => (

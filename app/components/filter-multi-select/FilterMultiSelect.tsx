@@ -1,9 +1,41 @@
+"use client"
+
+import Image from "next/image";
+import { useState } from "react";
+import { FilterOption } from "./filter-option/FilterOption";
 
 import styles from "./FilterMultiSelect.module.css"
 
-export function FilterMultiSelect() {
+interface FilterMultiSelectProps {
+	type: string;
+	list: string[];
+}
+
+export function FilterMultiSelect({ list, type }: FilterMultiSelectProps) {
+	const [isOpen, setIsOpen] = useState(false);
+	const toggleDropdown = () => setIsOpen((prev) => !prev);
+	const closeDropdown = () => setIsOpen(false);
 
 	return (
-		<div></div>
+		<div className={styles.filter}>
+			<button className={styles.filterButton} onClick={toggleDropdown} type="button">
+				<p>Select {type}(s)</p>
+				<Image
+					alt="Chevron down"
+					className={isOpen ? styles.chevronOpen : ""}
+					height="20"
+					src="chevron-down.svg"
+					width="20"
+				/>
+			</button>
+			{isOpen && <div className={styles.backdrop} onClick={closeDropdown} />}
+			{isOpen && (
+				<div className={styles.dropdownList} onClick={(event) => event.stopPropagation()}>
+					{[...list].sort().map((item, index) => (
+						<FilterOption item={item} key={index} />
+					))}
+				</div>
+			)}
+		</div>
 	)
 }

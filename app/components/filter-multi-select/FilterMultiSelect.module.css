@@ -1,0 +1,50 @@
+.filter {
+  display: flex;
+  position: relative;
+  align-items: center;
+  width: fit-content;
+}
+
+
+.filterButton {
+  padding: 4px 8px;
+  border: 2px solid rgba(245, 251, 255, 0.462);
+  cursor: pointer;
+	border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  width: fit-content;
+  align-items: center;
+  background-color: transparent;
+  color: white;
+}
+
+.chevronOpen { 
+  transition: transform 0.2s ease;
+  transform: rotate(180deg);
+}
+
+.dropdownList {
+	color: black;
+  background: rgb(235, 235, 235);
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  max-height: 50vh;
+  min-width: 100%;
+  overflow: auto;
+  padding: 12px;
+  position: absolute;
+  top: calc(100% + 8px);
+  width: max-content;
+  z-index: 20;
+}
+
+.backdrop {
+  background: rgba(0, 0, 0, 0.35);
+  inset: 0;
+  position: fixed;
+  z-index: 10;
+}

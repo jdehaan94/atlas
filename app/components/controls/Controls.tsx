@@ -3,16 +3,18 @@ import { FilterSelect } from "../filter-select/FilterSelect";
 import { SearchBar } from "../search-bar/SearchBar";
 
 import styles from './Controls.module.css';
+import { FilterMultiSelect } from "../filter-multi-select/FilterMultiSelect";
 
 interface ControlsProps {
 	params: {
 		search?: string;
 		sort?: string;
 		region?: string;
-	}
+	},
+	regions: string[];
 }
 
-export function Controls({params}:ControlsProps) {
+export function Controls({params, regions}:ControlsProps) {
 	return (
 		<div className={styles.controls}>
 			<SearchBar />
@@ -25,5 +27,6 @@ export function Controls({params}:ControlsProps) {
 				paramKey="sort"
 				title="Sort by"
 			/>
+			<FilterMultiSelect type="region" list={regions} />
 		</div>)
 }

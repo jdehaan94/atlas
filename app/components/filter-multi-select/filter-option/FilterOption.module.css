@@ -1,0 +1,10 @@
+.filterOption {
+	display: flex;
+	padding: 4px;
+	gap: 4px;
+	align-items: center;
+}
+
+.checkbox {
+	accent-color: #6d4486;
+}

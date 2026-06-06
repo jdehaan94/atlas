@@ -1,15 +1,15 @@
 import { CountryCard } from "./components/country-card/CountryCard";
 import { getCountries } from "./lib/countries";
-import { SearchBar } from "./components/search-bar/SearchBar";
 import { applyCountryFilters } from "./lib/applyCountryFilters";
 
 import styles from "./page.module.css";
-import { FilterSelect } from "./components/filter-select/FilterSelect";
+import { Controls } from "./components/controls/Controls";
 
 interface HomeProps {
   searchParams: Promise<{
     search?: string;
     sort?: string;
+    region?: string;
   }>;
 }
 
@@ -19,13 +19,7 @@ export default async function Home({ searchParams }: HomeProps) {
 
   return (
     <main className={styles.main}>
-      <SearchBar />
-      <FilterSelect
-        value={params.sort ?? ""}
-        options={[{value: "", label: "None"}, {value: "name-asc", label: "Name (A-Z)"}, {value: "name-desc", label: "Name (Z-A)"}]}
-        paramKey="sort"
-        title="Sort by"
-      />
+      <Controls params={params} />
       <section aria-label="Country results">
         <ul className={styles.cardsContainer}>
           {applyCountryFilters({ countries, params }).map((country) => (

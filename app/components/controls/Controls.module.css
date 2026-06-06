@@ -1,0 +1,18 @@
+.controls {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.mobileFiltersButton {
+	cursor: pointer;
+	border: none;
+	background-color: transparent;
+	padding: 4px;
+}
+
+@media (min-width: 600px) {
+	.mobileFiltersButton {
+		display: none;
+	}
+}

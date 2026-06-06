@@ -14,10 +14,12 @@
   list-style: none;
 }
 
+.cardsContainer > li {
+  display: flex;
+}
+
 @media (min-width: 1200px) {
   .main {
     padding-block: 2rem;
   }
-
-
 }

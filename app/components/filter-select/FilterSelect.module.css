@@ -1,0 +1,10 @@
+.filterSelect {
+	display: none;
+	flex-direction: column;
+}
+
+@media (min-width: 600px) {
+	.filterSelect {
+		display: flex;
+	}
+}

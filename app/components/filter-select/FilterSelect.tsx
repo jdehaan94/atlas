@@ -3,6 +3,8 @@
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import type { ChangeEvent } from "react";
 
+import styles from "./FilterSelect.module.css"
+
 interface SelectOption {
   value: string;
   label: string;
@@ -40,9 +42,9 @@ export function FilterSelect({
 	}
 
   return (
-    <div>
-      <label htmlFor={selectId}>{title}</label>
-      <select id={selectId} value={value ?? ""} onChange={handleChange}>
+    <div className={styles.filterSelect}>
+      <label htmlFor={selectId} >{title}</label>
+      <select id={selectId} value={value ?? ""} onChange={handleChange} >
         {options.map((option) => (
           <option key={option.value} value={option.value} >
             {option.label}

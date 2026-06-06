@@ -33,7 +33,7 @@
   letter-spacing: 0.01em;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 1200px) {
 	.header {
 		padding: 0 144px;
 	}

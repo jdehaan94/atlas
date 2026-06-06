@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Globe } from "lucide-react";
+
 import styles from "./Header.module.css";
 
 export function Header() {

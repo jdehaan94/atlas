@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Bai_Jamjuree } from "next/font/google";
+import { Header } from "./components/header/Header";
+
+
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const baiJamjuree = Bai_Jamjuree({
   subsets: ["latin"],
-});
+  weight: ["200", "400", "500", "600", "700"],
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: "Atlas",
@@ -18,8 +22,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geistSans.variable}>
-      <body>{children}</body>
+    <html lang="en" className={baiJamjuree.className}>
+      <body>
+        <Header />
+        <div className="pageWrapper">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }

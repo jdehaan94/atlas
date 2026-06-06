@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { Globe, Building2, Coins, Languages } from "lucide-react";
 import { formatLanguagesPreview } from "../../lib/formatCountry";
+import { formatCurrencyPreview } from "../../lib/formatCurrency";
 import type { Country } from "../../types/country";
 
 import styles from "./CountryCard.module.css";
@@ -22,7 +23,7 @@ export function CountryCard({ country }: CountryCardProps) {
   const rows: CardRow[] = [
     { label: "Capital", value: country.capital ?? "Unknown", icon: Building2 },
     { label: "Continent", value: country.continent.name, icon: Globe },
-    { label: "Currency", value: country.currency ?? "Unknown", icon: Coins },
+    { label: "Currencies", value: formatCurrencyPreview(country.currency) ?? "Unknown", icon: Coins },
     {
       label: "Languages",
       value: formatLanguagesPreview(languages),

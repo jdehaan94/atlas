@@ -24,7 +24,16 @@ body {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.pageWrapper {
+  padding: 0 16px;
+}
+
+@media (min-width: 1100) {
+  .pageWrapper {
+      padding: 0 144px;
+  }
 }

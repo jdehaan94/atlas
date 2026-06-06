@@ -5,20 +5,20 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import styles from "./SearchBar.module.css"
 
 export function SearchBar() {
-	const router = useRouter()
 	const pathname = usePathname();
+	const router = useRouter()
 	const searchParams = useSearchParams();
 
 	function handleChange(value: string) {
-		const params = new URLSearchParams(searchParams.toString());
+		const newParams = new URLSearchParams(searchParams.toString());
 
 		if (value.trim()) {
-			params.set("search", value.trim());
+			newParams.set("search", value.trim());
 		} else {
-			params.delete("search")
+			newParams.delete("search")
 		}
 
-		router.replace(`${pathname}?${params.toString()}`)
+		router.replace(`${pathname}?${newParams.toString()}`)
 	}
 
 	return (

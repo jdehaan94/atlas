@@ -32,7 +32,7 @@ export function FilterMultiSelect({ list, type }: FilterMultiSelectProps) {
 			{isOpen && (
 				<div className={styles.dropdownList} onClick={(event) => event.stopPropagation()}>
 					{[...list].sort().map((item, index) => (
-						<FilterOption item={item} key={index} />
+						<FilterOption item={item} key={index} variant="region"/>
 					))}
 				</div>
 			)}

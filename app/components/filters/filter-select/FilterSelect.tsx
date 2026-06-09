@@ -12,14 +12,12 @@ interface SelectOption {
 
 interface FilterSelectProps {
   paramKey: string;
-  title: string;
   options: SelectOption[];
   value?: string;
 }
 
 export function FilterSelect({
   paramKey,
-  title,
   options,
   value,
 }: FilterSelectProps) {
@@ -43,10 +41,9 @@ export function FilterSelect({
 
   return (
     <div className={styles.filterSelect}>
-      <label htmlFor={selectId} >{title}</label>
-      <select id={selectId} value={value ?? ""} onChange={handleChange} >
+      <select aria-label="Sort" id={selectId} value={value ?? ""} onChange={handleChange} className={styles.select}>
         {options.map((option) => (
-          <option key={option.value} value={option.value} >
+          <option key={option.value} value={option.value}>
             {option.label}
           </option>
         ))}

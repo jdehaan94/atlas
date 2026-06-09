@@ -19,9 +19,8 @@ export function Filters({params, continents, languages}:FiltersProps) {
 		<div className={styles.filters}>
 			<FilterSelect
 				value={params.sort ?? ""}
-				options={[{value: "", label: "None"}, {value: "name-asc", label: "Name (A-Z)"}, {value: "name-desc", label: "Name (Z-A)"}]}
+				options={[{value: "", label: "Sort"}, {value: "name-asc", label: "Name (A-Z)"}, {value: "name-desc", label: "Name (Z-A)"}]}
 				paramKey="sort"
-				title="Sort by"
 			/>
 			<FilterMultiSelect type="continent" list={continents} />
 			<FilterMultiSelect type="language" list={languages} />

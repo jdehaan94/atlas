@@ -1,14 +1,15 @@
 .filters {
 	display: flex;
 	flex-direction: column;
-	padding: 6px 0px;
+	padding: 16px 0px;
 	gap: 24px;
 }
 
 
 @media (min-width: 600px) {
-	.filters {
-		gap: 12px;
-		flex-direction: row;
-	}
+  .filters {
+    gap: 12px;
+    flex-direction: row;
+    align-items: center;
+  }
 }

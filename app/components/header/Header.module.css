@@ -1,6 +1,6 @@
 .header {
 	display: flex;
-	height: 66px;
+	height: var(--header-height);
 	position: sticky;
 	top: 0;
 	z-index: 100;

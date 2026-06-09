@@ -1,6 +1,7 @@
 :root {
   --background: #212121;
   --text: white;
+  --header-height: 66px;
 
   --color-purple-gradient: linear-gradient(
     92deg,

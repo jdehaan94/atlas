@@ -1,18 +1,17 @@
 .controls {
-	display: flex;
 	align-items: center;
-	gap: 12px;
-}
-
-.mobileFiltersButton {
-	cursor: pointer;
-	border: none;
-	background-color: transparent;
-	padding: 4px;
+	background: var(--background);
+	display: flex;
+	flex-direction: column;
+	position: sticky;
+	top: var(--header-height);
+	width: 100%;
+	z-index: 90;
 }
 
 @media (min-width: 600px) {
-	.mobileFiltersButton {
-		display: none;
+	.controls {
+		flex-direction: row;
+		gap: 12px;
 	}
 }

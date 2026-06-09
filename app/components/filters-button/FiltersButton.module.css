@@ -1,0 +1,29 @@
+.filtersButton {
+  display: flex;
+  justify-content: center;
+	width: 100%;
+	padding: 12px 0;
+}
+
+.button {
+	color: white;
+	cursor: pointer;
+	font-size: 14px;
+	justify-content: center; 
+  align-items: center;
+	background:
+    linear-gradient(#212121, #474646) padding-box,
+    var(--color-purple-gradient) border-box;
+	border: 2px solid transparent;
+  border-radius: 12px;
+  display: inline-flex;
+  gap: 8px;
+  padding: 4px 14px;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .filtersButton {
+    display: none;
+  }
+}

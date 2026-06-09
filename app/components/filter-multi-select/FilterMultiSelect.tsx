@@ -16,8 +16,6 @@ export function FilterMultiSelect({ list, type }: FilterMultiSelectProps) {
 	const toggleDropdown = () => setIsOpen((prev) => !prev);
 	const closeDropdown = () => setIsOpen(false);
 
-	console.log("TYPE:", type)
-
 	return (
 		<div className={styles.filter}>
 			<button className={`${styles.filterButton} ${isOpen ? styles.selectedButton : ''}`} onClick={toggleDropdown} type="button">

@@ -1,9 +1,9 @@
 import { CountryCard } from "./components/country-card/CountryCard";
 import { getCountries } from "./lib/countries";
 import { applyCountryFilters } from "./lib/applyCountryFilters";
+import { Controls } from "./components/controls/Controls";
 
 import styles from "./page.module.css";
-import { Controls } from "./components/controls/Controls";
 
 interface HomeProps {
   searchParams: Promise<{
@@ -29,8 +29,6 @@ export default async function Home({ searchParams }: HomeProps) {
   const languages = Array.from(new Set(languageNames)).sort((a, b) =>
   a.localeCompare(b)
   );
-
-
 
   return (
     <main className={styles.main}>

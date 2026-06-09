@@ -1,5 +1,5 @@
   .main {
-    padding-block: 1rem;
+    padding-block: 0.5rem;
   }
 
 .controls {
@@ -11,9 +11,16 @@
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 1rem;
   list-style: none;
-  padding: 16px 0;
+  padding: 4px 0;
 }
 
 .cardsContainer > li {
   display: flex;
+}
+
+@media (min-width: 600px) {
+
+  .main {
+    padding-block: 0.1rem;
+  }
 }

@@ -28,13 +28,16 @@ export function Controls({ params, continents, languages }: ControlsProps) {
 	}
 	
 	return (
-		<div className={styles.controls}>
-			{isOverlayOpen && <FiltersOverlay params={params} continents={continents} languages={languages} onClose={onClose} />}
-			<SearchBar />
-			<FiltersButton onClick={() => setIsOverlayOpen(true)} />
-			
-			<div className={styles.desktopOnly}>
-				<Filters params={params} continents={continents} languages={languages} />
+		<>
+			<div className={styles.controls}>
+				{isOverlayOpen && <FiltersOverlay params={params} continents={continents} languages={languages} onClose={onClose} />}
+				<SearchBar />
+				<FiltersButton onClick={() => setIsOverlayOpen(true)} />
+				
+				<div className={styles.desktopOnly}>
+					<Filters params={params} continents={continents} languages={languages} />
+				</div>
 			</div>
-		</div>)
+			<div className={styles.desktopSpacer} aria-hidden="true" />
+		</>)
 }

@@ -1,19 +1,19 @@
 .filter {
-  position: relative;
   align-items: center;
+  position: relative;
 }
 
 .filterButton {
-  padding: 8px 4px 8px 8px;
-  border: 2px solid rgba(245, 251, 255, 0.462);
-  cursor: pointer;
 	border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
   align-items: center;
   background-color: transparent;
+  border: 2px solid rgba(245, 251, 255, 0.462);
   color: white;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 4px 8px 8px;
+  width: 100%;
 }
 
 .selectedButton {

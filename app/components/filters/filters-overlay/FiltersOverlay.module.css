@@ -1,23 +1,23 @@
 .filtersOverlay {
 	background-color: black; 
-  height: 100vh; 
-  width: 100vw;       	
-  position: fixed; 
-  top: 0;
-  left: 0;
-  z-index: 110;
   display: flex;
   flex-direction: column;
-  padding: 60px 24px;
+  height: 100vh; 
+  left: 0;
   overflow-y: auto;
+  padding: 60px 24px;
+  position: fixed; 
+  top: 0;
+  width: 100vw;       	
+  z-index: 110;
 }
 
 .button {
-	display: flex;
 	align-self: flex-end;
 	background-color: transparent;
 	border: none;
 	cursor: pointer;
+	display: flex;
 	margin-bottom: 16px;
 	padding: 4px;
 	z-index: 1;

@@ -5,7 +5,7 @@ import styles from "./FilterOption.module.css";
 
 interface FilterOptionProps {
 	item: string;
-	variant: "region" | "currency";
+	variant: "region" | "language";
 }
 
 export function FilterOption({item, variant}: FilterOptionProps) {

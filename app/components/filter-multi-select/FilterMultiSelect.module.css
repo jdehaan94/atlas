@@ -1,5 +1,5 @@
 .filter {
-  display: flex;
+  display: none;
   position: relative;
   align-items: center;
   width: fit-content;
@@ -17,6 +17,13 @@
   align-items: center;
   background-color: transparent;
   color: white;
+}
+
+.selectedButton {
+  background:
+  linear-gradient(#212121, #212121) padding-box,
+  var(--color-purple-gradient) border-box;
+  border: 2px solid transparent;
 }
 
 .chevronOpen { 
@@ -47,4 +54,10 @@
   inset: 0;
   position: fixed;
   z-index: 10;
+}
+
+@media (min-width: 600px) {
+	.filter {
+		display: flex;
+	}
 }

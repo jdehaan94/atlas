@@ -10,11 +10,13 @@ interface ControlsProps {
 		search?: string;
 		sort?: string;
 		region?: string;
+		language?: string;
 	},
 	regions: string[];
+	languages: string[];
 }
 
-export function Controls({params, regions}:ControlsProps) {
+export function Controls({params, regions, languages}:ControlsProps) {
 	return (
 		<div className={styles.controls}>
 			<SearchBar />
@@ -28,5 +30,6 @@ export function Controls({params, regions}:ControlsProps) {
 				title="Sort by"
 			/>
 			<FilterMultiSelect type="region" list={regions} />
+			<FilterMultiSelect type="language" list={languages} />
 		</div>)
 }

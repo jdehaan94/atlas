@@ -10,6 +10,7 @@ interface HomeProps {
     search?: string;
     sort?: string;
     continent?: string[];
+    languages?: string[];
   }>;
 }
 
@@ -21,9 +22,19 @@ export default async function Home({ searchParams }: HomeProps) {
     new Set(countries.map((country) => country.continent.name))
   ).sort((a, b) => a.localeCompare(b));
 
+  const languageNames = countries.flatMap((country) =>
+  (country.languages).map((language) => language.name)
+  );
+
+  const languages = Array.from(new Set(languageNames)).sort((a, b) =>
+  a.localeCompare(b)
+  );
+
+
+
   return (
     <main className={styles.main}>
-      <Controls params={params} regions={continents} />
+      <Controls params={params} regions={continents} languages={languages} />
       <section aria-label="Country results">
         <ul className={styles.cardsContainer}>
           {applyCountryFilters({ countries, params }).map((country) => (

@@ -1,13 +1,16 @@
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-}
+  --background: #212121;
+  --text: white;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f172a;
-    --foreground: #f8fafc;
-  }
+  --color-purple-gradient: linear-gradient(
+    92deg,
+    var(--Color-Gradients-Purple-gradient-core-color-purple-gradient-1, #4F88EF) 0%,
+    var(--Color-Gradients-Purple-gradient-core-color-purple-gradient-2, #906EF0) 21.35%,
+    var(--Color-Gradients-Purple-gradient-core-color-purple-gradient-3, #B378D7) 39.58%,
+    var(--Color-Gradients-Purple-gradient-core-color-purple-gradient-4, #9384D1) 57.81%,
+    var(--Color-Gradients-Purple-gradient-core-color-purple-gradient-5, #6086CE) 77.08%,
+    var(--Color-Gradients-Purple-gradient-core-color-purple-gradient-6, #0EB696) 100%
+  );
 }
 
 * {
@@ -19,11 +22,11 @@
 html,
 body {
   min-height: 100%;
+  background: #212121;
+  color: white;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

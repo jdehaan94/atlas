@@ -1,10 +1,7 @@
 .filter {
-  display: none;
   position: relative;
   align-items: center;
-  width: fit-content;
 }
-
 
 .filterButton {
   padding: 4px 8px;
@@ -13,7 +10,7 @@
 	border-radius: 12px;
   display: flex;
   justify-content: space-between;
-  width: fit-content;
+  width: 100%;
   align-items: center;
   background-color: transparent;
   color: white;

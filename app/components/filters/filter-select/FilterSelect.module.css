@@ -1,0 +1,4 @@
+.filterSelect {
+	display: flex;
+	flex-direction: column;
+}

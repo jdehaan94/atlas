@@ -9,7 +9,7 @@ interface HomeProps {
   searchParams: Promise<{
     search?: string;
     sort?: string;
-    continent?: string[];
+    continents?: string[];
     languages?: string[];
   }>;
 }
@@ -32,7 +32,7 @@ export default async function Home({ searchParams }: HomeProps) {
 
   return (
     <main className={styles.main}>
-      <Controls params={params} regions={continents} languages={languages} />
+      <Controls params={params} continents={continents} languages={languages} />
       <section aria-label="Country results">
         <ul className={styles.cardsContainer}>
           {applyCountryFilters({ countries, params }).map((country) => (

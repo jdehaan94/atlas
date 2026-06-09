@@ -1,10 +1,11 @@
-import Image from "next/image";
+"use client"
 
-import { FilterSelect } from "../filter-select/FilterSelect";
+import { useState } from "react";
+
 import { SearchBar } from "../search-bar/SearchBar";
-import { FiltersButton } from "../filters-button/FiltersButton";
-import { FilterMultiSelect } from "../filter-multi-select/FilterMultiSelect";
-
+import { FiltersButton } from "../filters/filters-button/FiltersButton";
+import { Filters } from "../filters/Filters";
+import { FiltersOverlay } from "../filters/filters-overlay/FiltersOverlay";
 
 import styles from './Controls.module.css';
 
@@ -12,25 +13,28 @@ interface ControlsProps {
 	params: {
 		search?: string;
 		sort?: string;
-		region?: string;
+		continent?: string;
 		language?: string;
 	},
-	regions: string[];
+	continents: string[];
 	languages: string[];
 }
 
-export function Controls({params, regions, languages}:ControlsProps) {
+export function Controls({ params, continents, languages }: ControlsProps) {
+	const [isOverlayOpen, setIsOverlayOpen] = useState(false);
+
+	const onClose = () => {
+		setIsOverlayOpen(false);
+	}
+	
 	return (
 		<div className={styles.controls}>
+			{isOverlayOpen && <FiltersOverlay params={params} continents={continents} languages={languages} onClose={onClose} />}
 			<SearchBar />
-			<FiltersButton />
-			<FilterSelect
-				value={params.sort ?? ""}
-				options={[{value: "", label: "None"}, {value: "name-asc", label: "Name (A-Z)"}, {value: "name-desc", label: "Name (Z-A)"}]}
-				paramKey="sort"
-				title="Sort by"
-			/>
-			<FilterMultiSelect type="region" list={regions} />
-			<FilterMultiSelect type="language" list={languages} />
+			<FiltersButton onClick={() => setIsOverlayOpen(true)} />
+			
+			<div className={styles.desktopOnly}>
+				<Filters params={params} continents={continents} languages={languages} />
+			</div>
 		</div>)
 }

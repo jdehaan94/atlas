@@ -9,9 +9,17 @@
 	z-index: 90;
 }
 
+.desktopOnly {
+	display: none;
+}
+
 @media (min-width: 600px) {
 	.controls {
 		flex-direction: row;
 		gap: 12px;
+	}
+	
+	.desktopOnly {
+		display: flex;
 	}
 }

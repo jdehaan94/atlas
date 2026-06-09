@@ -4,7 +4,7 @@ interface ApplyCountryFiltersProps {
   countries: Country[];
   params: {
 		search?: string;
-    region?: string | string[];
+    continent?: string | string[];
     sort?: string;
     language?: string | string[];
   };
@@ -14,7 +14,7 @@ export function applyCountryFilters({
   countries,
   params,
 }: ApplyCountryFiltersProps): Country[] {
-  const { search, sort, region, language } = params;
+  const { search, sort, continent, language } = params;
 
   // Normalization to array
   const normalizeToArray = (value?: string | string[]): string[] => {
@@ -23,7 +23,7 @@ export function applyCountryFilters({
     return [];
   };
 
-  const normalizedRegions = normalizeToArray(region);
+  const normalizedContinents = normalizeToArray(continent);
   const normalizedLanguages = normalizeToArray(language);
 
   const filterBySearch = (countries: Country[], value?: string) => {
@@ -38,7 +38,7 @@ export function applyCountryFilters({
     );
   };
 
-  const filterByRegions = (countries: Country[], values: string[]) => {
+  const filterByContinents = (countries: Country[], values: string[]) => {
     if (!values.length) return countries;
     const selected = new Set(values);
     return countries.filter((country) => selected.has(country.continent.name));
@@ -63,9 +63,9 @@ export function applyCountryFilters({
   };
 
   const filteredBySearch = filterBySearch(countries, search);
-  const filteredByRegions = filterByRegions(filteredBySearch, normalizedRegions);
+  const filteredByContinents = filterByContinents(filteredBySearch, normalizedContinents);
   const filteredByLanguages = filterByLanguages(
-    filteredByRegions,
+    filteredByContinents,
     normalizedLanguages
   );
   const sorted = sortCountries(filteredByLanguages, sort);

@@ -23,7 +23,7 @@
 html,
 body {
   min-height: 100%;
-  background: #212121;
+  background: var(--background);
   color: white;
 }
 
@@ -39,5 +39,6 @@ body {
 @media (min-width: 1200px) {
   .pageWrapper {
       padding: 0 144px;
+      background: var(--background);
   }
 }

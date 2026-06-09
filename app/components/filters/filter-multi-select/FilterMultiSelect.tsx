@@ -7,7 +7,7 @@ import { FilterOption } from "./filter-option/FilterOption";
 import styles from "./FilterMultiSelect.module.css"
 
 interface FilterMultiSelectProps {
-	type: "region" | "language";
+	type: "continent" | "language";
 	list: string[];
 }
 

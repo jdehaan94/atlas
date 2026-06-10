@@ -41,7 +41,7 @@ export default async function Home({ searchParams }: HomeProps) {
             <li key={country.code}>
               <CountryCard country={country} />
             </li>
-          )) : <p>No countries found: try adjusting your filters.</p>
+          )) : <p>No countries found: adjust your filters.</p>
           }
         </ul>
       </section>

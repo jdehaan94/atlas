@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import { Globe, Building2, Coins, Languages } from "lucide-react";
+
 import { formatLanguagesPreview } from "../../lib/formatCountry";
 import { formatCurrencyPreview } from "../../lib/formatCurrency";
 import type { Country } from "../../types/country";
@@ -52,8 +54,14 @@ export function CountryCard({ country }: CountryCardProps) {
         ))}
       </dl>
       <Link href={`/country/${country.code}`} className={styles.cta}>
-        View details <span aria-hidden="true">→</span>
+        View details
+        <Image
+          alt="Chevron down"
+					height="20"
+					src="chevron-down.svg"
+					width="20"/>
       </Link>
     </article>
   );
 }
+

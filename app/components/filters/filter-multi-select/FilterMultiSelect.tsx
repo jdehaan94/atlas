@@ -25,7 +25,7 @@ export function FilterMultiSelect({ list, type, selectedCount }: FilterMultiSele
 				onClick={toggleDropdown}
 				type="button"
 			>
-				{selectedCount ? <p>{selectedCount} selected</p> : <p>Select {type}</p>}
+				{selectedCount ? <p>({selectedCount}) selected</p> : <p>Select {type}</p>}
 				<Image
 					alt="Chevron down"
 					className={isOpen ? styles.chevronOpen : ""}

@@ -9,8 +9,8 @@ interface HomeProps {
   searchParams: Promise<{
     search?: string;
     sort?: string;
-    continents?: string[];
-    languages?: string[];
+    continent?: string | string[];
+    language?: string | string[];
   }>;
 }
 

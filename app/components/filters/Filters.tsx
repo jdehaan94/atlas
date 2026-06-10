@@ -7,8 +7,8 @@ interface FiltersProps {
 	params: {
 		search?: string;
 		sort?: string;
-		continent?: string;
-		language?: string;
+		continent?: string | string[];
+		language?: string | string[];
 	},
 	continents: string[];
 	languages: string[];

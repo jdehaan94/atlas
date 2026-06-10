@@ -30,16 +30,19 @@ export default async function Home({ searchParams }: HomeProps) {
   a.localeCompare(b)
   );
 
+  const filteredCountries = applyCountryFilters({ countries, params })
+
   return (
     <main className={styles.main}>
       <Controls params={params} continents={continents} languages={languages} />
       <section aria-label="Country results">
         <ul className={styles.cardsContainer}>
-          {applyCountryFilters({ countries, params }).map((country) => (
+          { filteredCountries.length > 0 ? filteredCountries.map((country) => (
             <li key={country.code}>
               <CountryCard country={country} />
             </li>
-          ))}
+          )) : <p>No countries found: try adjusting your filters.</p>
+          }
         </ul>
       </section>
     </main>

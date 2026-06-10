@@ -9,17 +9,23 @@ import styles from "./FilterMultiSelect.module.css"
 interface FilterMultiSelectProps {
 	type: "continent" | "language";
 	list: string[];
+	selectedCount: number;
 }
 
-export function FilterMultiSelect({ list, type }: FilterMultiSelectProps) {
+export function FilterMultiSelect({ list, type, selectedCount }: FilterMultiSelectProps) {
 	const [isOpen, setIsOpen] = useState(false);
+	const hasSelection = selectedCount > 0;
 	const toggleDropdown = () => setIsOpen((prev) => !prev);
 	const closeDropdown = () => setIsOpen(false);
 
 	return (
 		<div className={styles.filter}>
-			<button className={`${styles.filterButton} ${isOpen ? styles.selectedButton : ''}`} onClick={toggleDropdown} type="button">
-				<p>Select {type}(s)</p>
+			<button
+				className={`${styles.filterButton} ${isOpen ? styles.selectedButton : ''} ${!isOpen && hasSelection ? styles.hasSelectedBorder : ''}`}
+				onClick={toggleDropdown}
+				type="button"
+			>
+				{selectedCount ? <p>{selectedCount} selected</p> : <p>Select {type}</p>}
 				<Image
 					alt="Chevron down"
 					className={isOpen ? styles.chevronOpen : ""}

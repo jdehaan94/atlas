@@ -14,6 +14,7 @@
   justify-content: space-between;
   padding: 8px 4px 8px 8px;
   width: 100%;
+  min-width: 130px;
 }
 
 .selectedButton {
@@ -21,6 +22,10 @@
   linear-gradient(#212121, #212121) padding-box,
   var(--color-purple-gradient) border-box;
   border: 2px solid transparent;
+}
+
+.hasSelectedBorder {
+  border-color: #ff9800;
 }
 
 .chevronOpen { 

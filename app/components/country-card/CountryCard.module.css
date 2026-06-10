@@ -67,13 +67,12 @@
 }
 
 .cta {
-  align-items: center;
   color: #ff9800;
-  display: inline-flex;
-  font-weight: 600;
+  font-weight: 500;
   gap: 0.35rem;
   margin-top: auto;
   text-decoration: none;
+  align-self: flex-end;
 }
 
 .cta:hover {

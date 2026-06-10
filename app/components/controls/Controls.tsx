@@ -5,7 +5,7 @@ import { useState } from "react";
 import { SearchBar } from "../search-bar/SearchBar";
 import { FiltersButton } from "../filters/filters-button/FiltersButton";
 import { Filters } from "../filters/Filters";
-import { FiltersOverlay } from "../filters/filters-overlay/FiltersOverlay";
+import { FiltersModal } from "../filters/filters-modal/FiltersModal";
 
 import styles from './Controls.module.css';
 
@@ -28,16 +28,13 @@ export function Controls({ params, continents, languages }: ControlsProps) {
 	}
 	
 	return (
-		<>
 			<div className={styles.controls}>
-				{isOverlayOpen && <FiltersOverlay params={params} continents={continents} languages={languages} onClose={onClose} />}
+				<FiltersModal params={params} continents={continents} languages={languages} isOpen={isOverlayOpen} onClose={onClose} />
 				<SearchBar />
 				<FiltersButton onClick={() => setIsOverlayOpen(true)} />
-				
 				<div className={styles.desktopOnly}>
 					<Filters params={params} continents={continents} languages={languages} />
 				</div>
-			</div>
-			<div className={styles.desktopSpacer} aria-hidden="true" />
-		</>)
+		</div>
+	)
 }

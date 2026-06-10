@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { useRef, useEffect } from 'react';
 
 import { Filters } from '../Filters'
+import { Header } from '../../header/Header';
 
 import styles from './FiltersModal.module.css'
 
@@ -33,9 +34,13 @@ export function FiltersModal({ params, continents, languages, isOpen, onClose }:
 
 	return (
 		<dialog ref={dialogRef} className={styles.filtersModal} aria-label="Filters">
-			<button className={styles.button} onClick={onClose} type="button">
-				<Image src="/cross.svg" height={22} width={22} alt="Close filters" />
-			</button>
+			<div className={styles.modalHeader}>
+				<Header/>
+				<button className={styles.button} onClick={onClose} type="button">
+					<Image src="/cross.svg" height={22} width={22} alt="Close filters" />
+				</button>
+			</div>
+
 			<Filters params={params} continents={continents} languages={languages} />
 		</dialog>
 	) 

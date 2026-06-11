@@ -61,6 +61,18 @@ Open [http://localhost:3000](http://localhost:3000).
 - `npm run build` - build for production
 - `npm run start` - run production build
 - `npm run lint` - run ESLint
+- `npm run test` - run unit tests once with Vitest
+- `npm run test:watch` - run unit tests in watch mode
+
+## Testing
+
+- Unit tests are set up with Vitest + Testing Library + jsdom.
+- Current test coverage is intentionally light and focused on core filter behavior in `app/lib/__tests__/applyCountryFilters.test.ts`.
+- Run tests with:
+
+```bash
+npm run test
+```
 
 ## Notes
 

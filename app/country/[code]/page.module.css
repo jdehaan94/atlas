@@ -68,18 +68,8 @@
   opacity: 0.9;
 }
 
-.related {
-  background-color: var(--surface-bg);
-  border-radius: 24px;
-  border: 1px solid var(--surface-border);
-  padding: 1rem;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
 .panel:hover,
-.panel:focus-within,
-.related:hover,
-.related:focus-within {
+.panel:focus-within {
   background:
     linear-gradient(var(--background), var(--background)) padding-box,
     var(--color-purple-gradient) border-box;

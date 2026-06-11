@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { DetailList } from "../../components/detail-list/DetailList";
 import type { DetailListRow } from "../../components/detail-list/DetailList";
+import type { ReactNode } from "react";
 
 import styles from "./page.module.css"
 
@@ -28,6 +29,23 @@ interface ResourceRow {
 	name: string;
 	href: string;
 	icon: LucideIcon;
+}
+
+interface SectionCardProps {
+	title: string;
+	titleId: string;
+	children: ReactNode;
+}
+
+function SectionCard({ title, titleId, children }: SectionCardProps) {
+	return (
+		<section className={styles.section} aria-labelledby={titleId}>
+			<h2 className={styles.sectionTitle} id={titleId}>
+				{title}
+			</h2>
+			<div className={styles.panel}>{children}</div>
+		</section>
+	);
 }
 
 function formatRowValue(value: string | string[]): string {
@@ -123,41 +141,29 @@ export default async function CountryPage({ params} : CountryPageProps) {
 			</h1>
 
 			<div className={styles.topGrid}>
-				<section className={styles.section} aria-labelledby="country-information-title">
-					<h2 className={styles.sectionTitle} id="country-information-title">
-						Country information:
-					</h2>
-					<div className={styles.panel}>
-						<DetailList
-							rows={rows}
-							variant="page"
-						/>
-					</div>
-				</section>
+				<SectionCard title="Country information:" titleId="country-information-title">
+					<DetailList
+						rows={rows}
+						variant="page"
+					/>
+				</SectionCard>
 
-				<section className={styles.section} aria-labelledby="resources-title">
-					<h2 className={styles.sectionTitle} id="resources-title">
-						Resources:
-					</h2>
-					<div className={styles.panel}>
-						<DetailList
-							rows={resourceRows}
-							variant="page"
-						/>
-					</div>
-				</section>
+				<SectionCard title="Resources:" titleId="resources-title">
+					<DetailList
+						rows={resourceRows}
+						variant="page"
+					/>
+				</SectionCard>
 			</div>
 
-			<section className={styles.section} aria-labelledby="related-countries-title">
-				<h2 className={styles.sectionTitle} id="related-countries-title">
-					Other countries in {countryData.continent.name}:
-				</h2>
-				<div className={styles.related}>
-					<p className={styles.relatedDescription}>
-						Other countries in {countryData.continent.name} will be shown here.
-					</p>
-				</div>
-			</section>
+			<SectionCard
+				title={`Other countries in ${countryData.continent.name}:`}
+				titleId="related-countries-title"
+			>
+				<p className={styles.relatedDescription}>
+					Other countries in {countryData.continent.name} will be shown here.
+				</p>
+			</SectionCard>
 			</div>
 	)
 };

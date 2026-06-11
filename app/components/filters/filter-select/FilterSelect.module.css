@@ -26,3 +26,16 @@
   padding: 8px 36px 8px 8px;
   height: 40px;
 }
+
+.select:focus,
+.select:focus-visible {
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    var(--color-purple-gradient) border-box;
+  border: 2px solid transparent;
+  outline: none;
+}
+
+.hasSelectedBorder {
+  border-color: var(--accent);
+}

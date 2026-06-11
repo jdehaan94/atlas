@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getCountryByCode } from "../../lib/countries";
+import { SectionCard } from "../../components/section-card/SectionCard";
+import { getCountryByCode, getCountriesByContinent } from "../../lib/countries";
 import type { LucideIcon } from "lucide-react";
 import {
 	Globe,
@@ -14,7 +15,6 @@ import {
 } from "lucide-react";
 import { DetailList } from "../../components/detail-list/DetailList";
 import type { DetailListRow } from "../../components/detail-list/DetailList";
-import type { ReactNode } from "react";
 
 import styles from "./page.module.css"
 
@@ -29,23 +29,6 @@ interface ResourceRow {
 	name: string;
 	href: string;
 	icon: LucideIcon;
-}
-
-interface SectionCardProps {
-	title: string;
-	titleId: string;
-	children: ReactNode;
-}
-
-function SectionCard({ title, titleId, children }: SectionCardProps) {
-	return (
-		<section className={styles.section} aria-labelledby={titleId}>
-			<h2 className={styles.sectionTitle} id={titleId}>
-				{title}
-			</h2>
-			<div className={styles.panel}>{children}</div>
-		</section>
-	);
 }
 
 function formatRowValue(value: string | string[]): string {
@@ -80,6 +63,9 @@ function ResourceAnchor({ href, name }: { href: string; name: string }) {
 export default async function CountryPage({ params} : CountryPageProps) {
 	const { code } = await params;
 	const countryData = await getCountryByCode(code);
+	const continentCountries = await getCountriesByContinent(countryData.continent.code);
+	const relatedCountries = continentCountries
+		.filter((country) => country.code !== countryData.code);
 	const languageNames = countryData.languages.map((language) => language.name);
 	const encodedCountryName = encodeURIComponent(countryData.name);
 	const resources: ResourceRow[] = [
@@ -160,9 +146,21 @@ export default async function CountryPage({ params} : CountryPageProps) {
 				title={`Other countries in ${countryData.continent.name}:`}
 				titleId="related-countries-title"
 			>
-				<p className={styles.relatedDescription}>
-					Other countries in {countryData.continent.name} will be shown here.
-				</p>
+				{relatedCountries.length ? (
+					<ul className={styles.relatedCountriesList}>
+						{relatedCountries.map((country) => (
+							<li key={country.code}>
+								<Link href={`/country/${country.code}`} className={styles.relatedCountryLink}>
+									{country.emoji} {country.name} ({country.code})
+								</Link>
+							</li>
+						))}
+					</ul>
+				) : (
+					<p className={styles.relatedDescription}>
+						No related countries found.
+					</p>
+				)}
 			</SectionCard>
 			</div>
 	)

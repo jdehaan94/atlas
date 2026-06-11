@@ -22,6 +22,7 @@ export function FilterSelect({
   value,
 }: FilterSelectProps) {
 	const selectId = `${paramKey}-options`;
+	const hasSelection = Boolean(value);
 	const params = useSearchParams();
 	const pathname = usePathname();
 	const router = useRouter();
@@ -41,7 +42,13 @@ export function FilterSelect({
 
   return (
     <div className={styles.filterSelect}>
-      <select aria-label="Sort" id={selectId} value={value ?? ""} onChange={handleChange} className={styles.select}>
+      <select
+        aria-label="Sort"
+        id={selectId}
+        value={value ?? ""}
+        onChange={handleChange}
+        className={`${styles.select} ${hasSelection ? styles.hasSelectedBorder : ""}`}
+      >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}

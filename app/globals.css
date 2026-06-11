@@ -4,6 +4,9 @@
   --header-height: 66px;
   --page-max-width: 900px;
   --page-side-padding: 16px;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1200px;
   --surface-bg: rgba(255, 255, 255, 0.107);
   --surface-border: rgba(245, 251, 255, 0.462);
   --surface-border-muted: rgba(148, 163, 184, 0.3);
@@ -11,7 +14,6 @@
   --text-subtle: #cbd5e1;
   --accent: #ff9800;
   --focus-ring: #38bdf8;
-
   --color-purple-gradient: linear-gradient(
     92deg,
     var(--Color-Gradients-Purple-gradient-core-color-purple-gradient-1, #4F88EF) 0%,

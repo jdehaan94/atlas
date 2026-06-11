@@ -34,7 +34,7 @@
 
 .title {
 	color: white;
-	font-size: 24px;
+	font-size: 1.5rem;
 }
 
 @media (min-width: 600px) {

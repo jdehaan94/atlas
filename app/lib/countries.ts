@@ -17,14 +17,38 @@ interface ApiCountry {
   languages?: Language[] | null;
 }
 
+interface CountryData {
+  country: ApiCountry | null;
+}
+
 interface CountriesData {
   countries: ApiCountry[];
+}
+
+interface CountryResponse {
+  data?: CountryData;
+  errors?: GraphQLError[]
+  ;
 }
 
 interface CountriesResponse {
   data?: CountriesData;
   errors?: GraphQLError[];
 }
+
+const COUNTRY_BY_CODE_QUERY = `
+  query Country($code: ID!) {
+    country(code: $code) {
+      code
+      name
+      capital
+      emoji
+      continent { code name}
+      currency
+      languages { name}
+    }
+  }
+`;
 
 const COUNTRIES_QUERY = `
   query Countries {
@@ -60,7 +84,7 @@ export async function getCountries(): Promise<Country[]> {
   });
 
   if (!res.ok) {
-    throw new Error(`GraphQL request failed: ${res.status}`);
+    throw new Error(`GraphQL request (getCountries) failed: ${res.status}`);
   }
 
   const json = (await res.json()) as CountriesResponse;
@@ -80,4 +104,38 @@ export async function getCountries(): Promise<Country[]> {
       languages: languages ?? [],
     };
   });
+}
+
+export async function getCountryByCode(code: string): Promise<Country> {
+
+  const res = await fetch("https://countries.trevorblades.com/graphql", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: COUNTRY_BY_CODE_QUERY, variables: {code} }),
+    next: { revalidate: 3600 },
+  })
+
+  if (!res.ok) {
+    throw new Error(`GraphQL request (getCountryByCode) failed: ${res.status}`);
+  }
+
+  const json = (await res.json()) as CountryResponse;
+
+  if (json.errors?.length) {
+    throw new Error(json.errors[0].message);
+  }
+
+  const country = json.data?.country;
+
+  if (!country) {
+    throw new Error("Country not found")
+  }
+
+  const { currency, languages, ...rest } = country;
+
+  return {
+    ...rest,
+    currency: parseCurrencyCodes(currency),
+    languages: languages ?? [],
+  }
 }

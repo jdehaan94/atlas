@@ -2,6 +2,15 @@
   --background: #212121;
   --text: white;
   --header-height: 66px;
+  --page-max-width: 900px;
+  --page-side-padding: 16px;
+  --surface-bg: rgba(255, 255, 255, 0.107);
+  --surface-border: rgba(245, 251, 255, 0.462);
+  --surface-border-muted: rgba(148, 163, 184, 0.3);
+  --text-muted: #94a3b8;
+  --text-subtle: #cbd5e1;
+  --accent: #ff9800;
+  --focus-ring: #38bdf8;
 
   --color-purple-gradient: linear-gradient(
     92deg,
@@ -33,12 +42,15 @@ body {
 }
 
 .pageWrapper {
-  padding: 0 16px;
+  margin: 0 auto;
+  max-width: var(--page-max-width);
+  padding: 0 var(--page-side-padding);
+  width: 100%;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 900px) {
   .pageWrapper {
-      padding: 0 144px;
-      background: var(--background);
+    --page-side-padding: 24px;
+    background: var(--background);
   }
 }

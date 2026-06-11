@@ -7,9 +7,11 @@ export function Header() {
 
 	return (
 	   <header className={styles.header}>
-        <Link href="/" className={styles.brand}>
+			<div className={styles.inner}>
+				<Link href="/" className={styles.brand}>
 					<Globe className={styles.logo} aria-hidden="true" size={36} color="white" />
-          <span className={styles.title}>Atlas</span>
-        </Link>
-    </header>)
+					<span className={styles.title}>Atlas</span>
+				</Link>
+			</div>
+		</header>)
 }

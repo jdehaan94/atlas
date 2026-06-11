@@ -1,0 +1,112 @@
+.page {
+  margin: 20px 0;
+}
+
+.backLink {
+  align-items: center;
+  color: var(--accent);
+  display: inline-flex;
+  font-weight: 500;
+  gap: 0.35rem;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.backArrow {
+  opacity: 0.9;
+  transform: rotate(180deg);
+}
+
+.pageTitle {
+  font-size: 2rem;
+  margin: 0 0 16px;
+}
+
+.topGrid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel {
+  background-color: var(--surface-bg);
+  border-radius: 24px;
+  border: 1px solid var(--surface-border);
+  padding: 1rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.resourceLink {
+  align-items: center;
+  color: var(--accent);
+  display: inline-flex;
+  font-weight: 500;
+  gap: 0.3rem;
+  text-decoration: none;
+}
+
+.resourceLink:hover {
+  text-decoration: underline;
+}
+
+.resourceArrow {
+  opacity: 0.9;
+}
+
+.related {
+  background-color: var(--surface-bg);
+  border-radius: 24px;
+  border: 1px solid var(--surface-border);
+  padding: 1rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.panel:hover,
+.panel:focus-within,
+.related:hover,
+.related:focus-within {
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    var(--color-purple-gradient) border-box;
+  border: 1px solid transparent;
+}
+
+.relatedDescription {
+  color: var(--text-subtle);
+  margin: 0;
+}
+
+@media (min-width: 600px) {
+  .page {
+    margin: 30px 0;
+  }
+
+  .topGrid {
+    gap: 20px;
+    grid-template-columns: 2fr 1fr;
+    align-items: stretch;
+  }
+
+  .topGrid .section {
+    height: 100%;
+  }
+
+  .topGrid .panel {
+    flex: 1;
+  }
+}

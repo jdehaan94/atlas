@@ -7,7 +7,7 @@
 	border-radius: 12px;
   align-items: center;
   background-color: transparent;
-  border: 2px solid rgba(245, 251, 255, 0.462);
+  border: 2px solid var(--surface-border);
   color: white;
   cursor: pointer;
   display: flex;
@@ -19,13 +19,13 @@
 
 .selectedButton {
   background:
-  linear-gradient(#212121, #212121) padding-box,
+  linear-gradient(var(--background), var(--background)) padding-box,
   var(--color-purple-gradient) border-box;
   border: 2px solid transparent;
 }
 
 .hasSelectedBorder {
-  border-color: #ff9800;
+  border-color: var(--accent);
 }
 
 .chevronOpen { 

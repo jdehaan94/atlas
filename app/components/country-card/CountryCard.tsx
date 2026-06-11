@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
 import { Globe, Building2, Coins, Languages } from "lucide-react";
 
+import { DetailList } from "../detail-list/DetailList";
+import type { DetailListRow } from "../detail-list/DetailList";
 import { formatLanguagesPreview } from "../../lib/formatCountry";
 import { formatCurrencyPreview } from "../../lib/formatCurrency";
 import type { Country } from "../../types/country";
@@ -12,20 +14,14 @@ interface CountryCardProps {
   country: Country;
 }
 
-interface CardRow {
-  label: string;
-  value: string;
-  icon: LucideIcon;
-}
-
 export function CountryCard({ country }: CountryCardProps) {
   const languages = country.languages?.map((l) => l.name) ?? [];
-
-  const rows: CardRow[] = [
-    { label: "Capital", value: country.capital ?? "Unknown", icon: Building2 },
-    { label: "Continent", value: country.continent.name, icon: Globe },
-    { label: "Currencies", value: formatCurrencyPreview(country.currency) ?? "Unknown", icon: Coins },
+  const rows: DetailListRow[] = [
+    { id: "capital", label: "Capital", value: country.capital ?? "Unknown", icon: Building2 },
+    { id: "continent", label: "Continent", value: country.continent.name, icon: Globe },
+    { id: "currencies", label: "Currencies", value: formatCurrencyPreview(country.currency) ?? "Unknown", icon: Coins },
     {
+      id: "languages",
       label: "Languages",
       value: formatLanguagesPreview(languages),
       icon: Languages,
@@ -41,21 +37,21 @@ export function CountryCard({ country }: CountryCardProps) {
           <h2 className={styles.name}>{country.name}</h2>
         <span className={styles.code}>{country.code}</span>
       </div>
-      <dl className={styles.meta}>
-        {rows.map((row) => (
-          <div key={row.label} className={styles.row}>
-          <dt className={styles.rowLabel}>
-            <row.icon size={16} className={styles.rowIcon} aria-hidden="true" />
-            {row.label}
-          </dt>
-          <dd>{row.value}</dd>
-        </div>
-        ))}
-      </dl>
+      <DetailList
+        rows={rows}
+        variant="card"
+      />
       <Link href={`/country/${country.code}`} className={styles.cta}>
-        {`View details`} 
+        View details
+        <Image
+          src="/arrow.svg"
+          alt=""
+          aria-hidden
+          width={16}
+          height={16}
+          className={styles.ctaArrow}
+        />
       </Link>
     </article>
   );
 }
-

@@ -5,14 +5,16 @@
 	top: 0;
 	z-index: 100;
   background: black;
-  padding: 0 16px;
 }
 
 .inner {
+  align-items: center;
   display: flex;
   margin-inline: auto;
-  min-height: 64px;
-  width: min(1200px, 100% - 3rem);
+  max-width: var(--page-max-width);
+  min-height: var(--header-height);
+  padding-inline: var(--page-side-padding);
+  width: 100%;
 }
 
 .brand {
@@ -35,10 +37,6 @@
 }
 
 @media (min-width: 1200px) {
-	.header {
-		padding: 0 144px;
-	}
-
   .title {
     font-size: 1.9rem;
   }

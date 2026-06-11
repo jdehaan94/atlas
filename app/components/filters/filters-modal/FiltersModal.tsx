@@ -23,17 +23,31 @@ export function FiltersModal({ params, continents, languages, isOpen, onClose }:
 	const dialogRef = useRef<HTMLDialogElement | null>(null)
 
 	useEffect(() => {
-		if (isOpen && dialogRef.current && !dialogRef.current.open) {
-			dialogRef.current?.showModal();
+		const dialog = dialogRef.current;
+		if (!dialog) return;
+
+		if (isOpen && !dialog.open) {
+			dialog.showModal();
 		}
 
-		if (!isOpen && dialogRef.current && dialogRef.current.open) {
-			dialogRef.current?.close();
+		if (!isOpen && dialog.open) {
+			dialog.close();
 		}
 	}, [isOpen])
 
 	return (
-		<dialog ref={dialogRef} className={styles.filtersModal} aria-label="Filters">
+		<dialog
+			ref={dialogRef}
+			className={styles.filtersModal}
+			aria-label="Filters"
+			onCancel={(event) => {
+				event.preventDefault();
+				onClose();
+			}}
+			onClose={() => {
+				if (isOpen) onClose();
+			}}
+		>
 			<div className={styles.modalHeader}>
 				<Header/>
 				<button className={styles.button} onClick={onClose} type="button">

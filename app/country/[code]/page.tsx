@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { SectionCard } from "../../components/section-card/SectionCard";
 import { getCountryByCode, getCountriesByContinent } from "../../lib/countries";
 import type { LucideIcon } from "lucide-react";
@@ -62,12 +63,30 @@ function ResourceAnchor({ href, name }: { href: string; name: string }) {
 
 export default async function CountryPage({ params} : CountryPageProps) {
 	const { code } = await params;
-	const countryData = await getCountryByCode(code);
-	const continentCountries = await getCountriesByContinent(countryData.continent.code);
-	const relatedCountries = continentCountries
-		.filter((country) => country.code !== countryData.code);
+	let countryData;
+	let continentCountries;
+
+	try {
+		countryData = await getCountryByCode(code);
+	} catch (error) {
+		if (error instanceof Error && error.message === "Country not found") {
+			notFound();
+		}
+		throw error;
+	}
+	
+	try {
+		continentCountries = await getCountriesByContinent(countryData.continent.code);
+	} catch (error) {
+		throw new Error("Unable to load related countries.", {
+			cause: error,
+		});
+	}
+
 	const languageNames = countryData.languages.map((language) => language.name);
 	const encodedCountryName = encodeURIComponent(countryData.name);
+	const relatedCountries = continentCountries
+		.filter((country) => country.code !== countryData.code);
 	const resources: ResourceRow[] = [
 		{
 			label: "Encyclopedia",

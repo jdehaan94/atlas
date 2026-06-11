@@ -16,7 +16,15 @@ interface HomeProps {
 
 export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
-  const countries = await getCountries();
+  let countries;
+
+  try {
+    countries = await getCountries();
+  } catch (error) {
+    throw new Error("Unable to load countries data.", {
+      cause: error,
+    });
+  }
 
   const continents = Array.from(
     new Set(countries.map((country) => country.continent.name))
@@ -36,14 +44,17 @@ export default async function Home({ searchParams }: HomeProps) {
     <main className={styles.main}>
       <Controls params={params} continents={continents} languages={languages} />
       <section aria-label="Country results">
-        <ul className={styles.cardsContainer}>
-          { filteredCountries.length > 0 ? filteredCountries.map((country) => (
-            <li key={country.code}>
-              <CountryCard country={country} />
-            </li>
-          )) : <p>No countries found: adjust your filters.</p>
-          }
-        </ul>
+        {filteredCountries.length > 0 ? (
+          <ul className={styles.cardsContainer}>
+            {filteredCountries.map((country) => (
+              <li key={country.code}>
+                <CountryCard country={country} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p role="status">No countries found: adjust your filters.</p>
+        )}
       </section>
     </main>
   );

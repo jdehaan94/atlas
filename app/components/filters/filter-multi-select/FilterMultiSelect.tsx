@@ -24,21 +24,22 @@ export function FilterMultiSelect({ list, type, selectedCount }: FilterMultiSele
 				className={`${styles.filterButton} ${isOpen ? styles.selectedButton : ''} ${!isOpen && hasSelection ? styles.hasSelectedBorder : ''}`}
 				onClick={toggleDropdown}
 				type="button"
+				aria-expanded={isOpen}
 			>
 				{selectedCount ? <p>({selectedCount}) selected</p> : <p>Select {type}(s)</p>}
 				<Image
 					alt="Chevron down"
 					className={isOpen ? styles.chevronOpen : ""}
 					height="20"
-					src="chevron-down.svg"
+					src="/chevron-down.svg"
 					width="20"
 				/>
 			</button>
 			{isOpen && <div className={styles.backdrop} onClick={closeDropdown} />}
 			{isOpen && (
 				<div className={styles.dropdownList} onClick={(event) => event.stopPropagation()}>
-					{[...list].sort().map((item, index) => (
-						<FilterOption item={item} key={index} variant={type} />
+					{[...list].sort().map((item) => (
+						<FilterOption item={item} key={item} variant={type} />
 					))}
 				</div>
 			)}

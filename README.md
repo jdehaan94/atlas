@@ -40,7 +40,7 @@ The UI is built with a mobile-first responsive design approach.
 
 ### Prerequisites
 
-- Node.js `>= 20.9.0` (required by Next.js 16)
+- Node.js `>= 20.12.0` (Node 22 LTS recommended)
 - npm
 
 ### Install

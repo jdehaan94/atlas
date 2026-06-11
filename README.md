@@ -4,6 +4,7 @@ Atlas is a small country explorer built with Next.js App Router.
 
 It lets users browse countries, search by name, filter by continent/language, sort alphabetically, and open a country detail page with resources and related countries from the same continent.
 The UI is built with a mobile-first responsive design approach.
+Pages are rendered server-side, while search and filter controls run in client components for interactivity.
 
 ## Tech Stack
 

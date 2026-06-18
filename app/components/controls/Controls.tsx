@@ -20,13 +20,16 @@ interface ControlsProps {
 	languages: string[];
 }
 
+// Client-side boundary (components user-interaction, hooks etc.)
+// isOverlayOpen -> source of truth for modal state
+
 export function Controls({ params, continents, languages }: ControlsProps) {
 	const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 
 	const onClose = () => {
 		setIsOverlayOpen(false);
 	}
-	
+
 	return (
 			<div className={styles.controls}>
 				<FiltersModal params={params} continents={continents} languages={languages} isOpen={isOverlayOpen} onClose={onClose} />

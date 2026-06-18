@@ -14,6 +14,10 @@ interface HomeProps {
   }>;
 }
 
+// App Router
+//  - Modern Next.js standard
+//  - Compact route logic (URL input + async server component)
+
 export default async function Home({ searchParams }: HomeProps) {
   const params = await searchParams;
   let countries;

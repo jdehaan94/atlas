@@ -102,6 +102,10 @@ function parseCurrencyCodes(currency: string | null | undefined): string[] {
   return Array.from(new Set(cleanedCodes));
 }
 
+// Central Data Access Layer (s.o.c)
+// Semantic data fetching functions (single-purpose)
+// Fetch() api -> error handling -> normalization (api shape to app types)
+
 export async function getCountries(): Promise<Country[]> {
   const res = await fetch("https://countries.trevorblades.com/graphql", {
     method: "POST",

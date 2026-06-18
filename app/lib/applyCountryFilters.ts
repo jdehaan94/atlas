@@ -10,19 +10,24 @@ interface ApplyCountryFiltersProps {
   };
 }
 
+// Filter functionality module
+// Single-purpose filter helpers: search, continent / language filters, sorting (s.o.c)
+// Fixed flow: normalize -> filter -> sort
+// Predictability -> simple to debug and test
+
 export function applyCountryFilters({
   countries,
   params,
 }: ApplyCountryFiltersProps): Country[] {
   const { search, sort, continent, language } = params;
 
-  // Normalization to array
   const normalizeToArray = (value?: string | string[]): string[] => {
     if (Array.isArray(value)) return value;
     if (value) return [value];
     return [];
   };
 
+  // inconsistent param return types (single value: string, multiple values: array)
   const normalizedContinents = normalizeToArray(continent);
   const normalizedLanguages = normalizeToArray(language);
 

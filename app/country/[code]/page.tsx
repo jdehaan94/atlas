@@ -87,6 +87,7 @@ export default async function CountryPage({ params} : CountryPageProps) {
 	const encodedCountryName = encodeURIComponent(countryData.name);
 	const relatedCountries = continentCountries
 		.filter((country) => country.code !== countryData.code);
+	
 	const resources: ResourceRow[] = [
 		{
 			label: "Encyclopedia",
